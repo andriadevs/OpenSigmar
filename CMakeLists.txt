@@ -57,6 +57,7 @@ endif() # SDL3
 # TI-84 Plus CE
 if (${TI84PCE})
     add_custom_target(SigmarTI84PCE ALL # Build OpenSigmar TI-84 Plus CE implementation
+        make -f ${CMAKE_SOURCE_DIR}/src/ti84pce/Makefile gfx &&
         make -f ${CMAKE_SOURCE_DIR}/src/ti84pce/Makefile BINDIR=${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 endif() # TI84PCE

@@ -3,13 +3,14 @@
 NAME = Sigmar
 ICON = ./assets/ti84pce/icon_ce.png
 DESCRIPTION = "OpenSigmar"
-COMPRESSED = NO
+COMPRESSED = YES
 
-CFLAGS = -Wall -Wextra -Oz -Iinclude -DSIGMAR_TI=1
+CFLAGS = -Wall -Wextra -Oz -Iinclude -Iassets/ti84pce -DSIGMAR_TI=1
 CXXFLAGS = -Wall -Wextra -Oz
 SRCDIR = src/ti84pce
+GFXDIR = assets/ti84pce
 OBJDIR = build/obj
-EXTRA_C_SOURCES = src/Sigmar.c
+EXTRA_C_SOURCES = src/Sigmar.c $(wildcard assets/ti84pce/*.c)
 
 # ----------------------------
 

@@ -180,7 +180,7 @@ typedef struct SigmarData {
 } SigmarData;
 
 /*
- * Stores all of the persistent data used by the game & SDL.
+ * Stores all of the data used by the game & SDL.
  */
 typedef struct {
     Sigmar *sigmar;

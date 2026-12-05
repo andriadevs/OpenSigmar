@@ -650,6 +650,8 @@ int sigmar_SaveData(SigmarData *data) {
 int sigmar_PregenerateBoards(Sigmar *sigmar, unsigned int count, unsigned char difficulty) {
     char board_data[56];
 
+    GenerationResult rc;
+
     SDL_IOStream *file = SDL_IOFromFile(DATA_FILE, "wb");
     if (!file) { return 1; }
 
@@ -661,7 +663,9 @@ int sigmar_PregenerateBoards(Sigmar *sigmar, unsigned int count, unsigned char d
     unsigned int seed = time(NULL);
 
     for (int i = 0; i < count; i++) {
-        sigmar_GenerateBoard(sigmar, seed++, difficulty);
+        do { rc = sigmar_GenerateBoard(sigmar, seed++, difficulty); }
+        while (rc != GENERATION_SUCCESS);
+        
         sigmar_SerializeBoard(sigmar, board_data);
         SDL_WriteIO(file, board_data, 56);
     }
