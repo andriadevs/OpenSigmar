@@ -13,7 +13,7 @@ Install mingw using your distribution's package manager and download the SDL3 la
 Then, use `cmake --preset windows-x86_64` to setup the build directory and `cmake --build build/windows-x86_64` to build.
 
 ### For TI-84 Plus CE:
-TI-84 Plus CE version is currently not yet implemented!
+Use `cmake --preset ti84pce` to setup the build directory and `cmake --build build/ti84pce` to build.
 
 ## USAGE:
 
@@ -36,7 +36,7 @@ To start the game in debug mode, use `./OpenSigmar.exe -d`.
 Keybind configurations in `config.ini` use the keycodes used by SDL3, a full list of keycodes can be found at https://wiki.libsdl.org/SDL3/SDL_Keycode, by default the reset key is Space and the debug toggle key is D.
 
 ### For TI-84 Plus CE:
-TI-84 Plus CE version is currently not yet implemented!
+Transfer Sigmar.8xp to your calculator as well as the TI84+CE C libraries and run the program. If you recieve an error, you may also need to use arTIfiCE to run ASM programs. 7, 4, 1, 9, 6, 3 to move the cursor, 2 to highlight marbles of the same type as the one under the cursor, and 5 to select the marble under the cursor. Enter to start a new game, Clear to exit the program.
 
 ___
 ### PLEASE NOTE:
