@@ -22,8 +22,6 @@
 #include <stdio.h>
 #include <time.h>
 
-const float MILLISECONDS_PER_FRAME = 1000.0f / FPS;
-
 const char animation_length[ANIMATION_INVALID] = {
     [ANIMATION_BOARD_CLEAR] = 13,
     [ANIMATION_BOARD_GENERATE] = 13
@@ -568,7 +566,7 @@ SigmarResultSDL sigmar_AnimationFrame(double delta) {
 
     int i, x, y;
     double dist;
-    const int frame = (int) (app.animation_position * MILLISECONDS_PER_FRAME * ANIMATION_FPS);
+    const int frame = (int) (app.animation_position * ANIMATION_FRAMES_PER_MILLISECOND);
     const int center_tile = (int) BOARD_LENGTH * 0.5;
     const int center_x = center_tile % BOARD_SIZE;
     const int center_y = center_tile / BOARD_SIZE;
@@ -924,8 +922,8 @@ SDL_AppResult sigmar_SDL_AppEvent(void *appstate, SDL_Event *event) {
 SDL_AppResult sigmar_SDL_AppIterate(void *appstate) {
     SDL_FRect rect;
 
-    clock_t tick = clock();
-    double delta = ((double) tick - app.last_tick) / CLOCKS_PER_SEC;
+    Uint32 tick = SDL_GetTicks();
+    double delta = SDL_max((double) tick - app.last_tick, 0.0);
     app.last_tick = tick;
 
     // Process animation
@@ -971,7 +969,7 @@ SDL_AppResult sigmar_SDL_AppIterate(void *appstate) {
         sigmar_PlaySound(SOUND_MUSIC, 0, 0);
     }
 
-    SDL_Delay(MILLISECONDS_PER_FRAME - delta);
+    SDL_Delay(SDL_max(MILLISECONDS_PER_FRAME - delta, 0));
 
     return SDL_APP_CONTINUE;
 }

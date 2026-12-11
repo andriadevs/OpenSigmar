@@ -542,3 +542,14 @@ int sigmar_SerializeBoard(Sigmar *sigmar, char *board_data) {
 
     return 0;
 }
+
+int sigmar_SerializeBoard2(Sigmar *sigmar, char *board_data) {
+    char data[56];
+    memset(data, 0, 56);
+
+    board_data[0] = sigmar->pattern;
+
+    for (int i = 1; i < 56; i++) { board_data[i] = sigmar->board[patterns[sigmar->pattern][i - 1]].type; }
+
+    return 0;
+}

@@ -218,4 +218,15 @@ int sigmar_DeserializeBoard(Sigmar *sigmar, const char *board_data);
  */
 int sigmar_SerializeBoard(Sigmar *sigmar, char *board_data);
 
+/*
+ * Serializes the current board to a character array that can be later read by sigmar_ImportBoard()
+ *
+ * TODO: Optimize board serialization to use fewer bytes.
+ * The only things that really need to be definitive are the pattern used and the placements of the metals and quicksilvers.
+ * The elements could conceivably be rotated/randomly chosen when deserializing a board, perhaps.
+ * And boards could at the very least take up half the space if each marble used half a character instead of a full character.
+ * Since there are only 14 marble types.
+ */
+int sigmar_SerializeBoard2(Sigmar *sigmar, char *board_data);
+
 #endif //OPENSIGMAR_SIGMAR_H

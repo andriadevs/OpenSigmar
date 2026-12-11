@@ -20,7 +20,9 @@
 #define BASE_GAIN 0.2f // Base value used for gain, volume minimums and maximums are based on this value.
 
 #define FPS 60 // Target FPS. App iterations are delayed so as to meet this value.
-#define ANIMATION_FPS 30 // Frames-per-second for animations
+#define ANIMATION_FPS 20 // Frames-per-second for animations, essentially just the animation speed.
+#define MILLISECONDS_PER_FRAME (1000.0 / FPS)
+#define ANIMATION_FRAMES_PER_MILLISECOND (ANIMATION_FPS / 1000.0)
 
 #define ASSETS_DIR "./assets/"
 #define TEXTURE_DIR ASSETS_DIR "texture/"
@@ -225,10 +227,8 @@ typedef struct {
     char board_clear;
     char debug_mode;
 
-    clock_t last_tick;
+    Uint32 last_tick;
 } AppState;
-
-extern const float MILLISECONDS_PER_FRAME;
 
 extern const char animation_length[ANIMATION_INVALID];
 
