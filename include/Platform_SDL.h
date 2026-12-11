@@ -42,6 +42,8 @@
 #define CONFIG_RESET_KEY_DEFAULT "0x00000020u"
 #define CONFIG_DEBUG_KEY "debug mode toggle key"
 #define CONFIG_DEBUG_KEY_DEFAULT "0x00000064u"
+#define CONFIG_FULLSCREEN_KEY "fullscreen toggle key"
+#define CONFIG_FULLSCREEN_KEY_DEFAULT "0x00000066u"
 
 #define DEBUG_MODE_DIFFICULTY 0 // Difficulty used when generating boards while debug mode is active.
 
@@ -200,6 +202,7 @@ typedef struct {
 
     SDL_Keycode reset_key;
     SDL_Keycode debug_key;
+    SDL_Keycode fullscreen_key;
     
     unsigned int render_width;
     unsigned int render_height;

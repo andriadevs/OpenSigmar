@@ -121,12 +121,14 @@ SigmarResultSDL sigmar_LoadConfigs() {
         app.sound_volume = 0.8f;
         sscanf(CONFIG_RESET_KEY_DEFAULT, "0x%xu", &app.reset_key);
         sscanf(CONFIG_DEBUG_KEY_DEFAULT, "0x%xu", &app.debug_key);
+        sscanf(CONFIG_FULLSCREEN_KEY_DEFAULT, "0x%xu", &app.fullscreen_key);
 
         const char default_ini[] = 
             CONFIG_MUSIC_VOLUME "=" CONFIG_MUSIC_VOLUME_DEFAULT "\n"
             CONFIG_SOUND_VOLUME "=" CONFIG_SOUND_VOLUME_DEFAULT "\n"
             CONFIG_RESET_KEY "=" CONFIG_RESET_KEY_DEFAULT "\n"
-            CONFIG_DEBUG_KEY "=" CONFIG_DEBUG_KEY_DEFAULT;
+            CONFIG_DEBUG_KEY "=" CONFIG_DEBUG_KEY_DEFAULT "\n"
+            CONFIG_FULLSCREEN_KEY "=" CONFIG_FULLSCREEN_KEY_DEFAULT;
 
         rc = SDL_SaveFile(CONFIG_FILE, default_ini, sizeof(default_ini) - 1);
         if (!rc) { SDL_Log("Couldn't generate default config.ini: %s", SDL_GetError()); return SIGMAR_ERROR; }
@@ -134,24 +136,26 @@ SigmarResultSDL sigmar_LoadConfigs() {
     } else {
         // Try to load configs from file.
         float m_vol, s_vol;
-        SDL_Keycode r_key, d_key;
+        SDL_Keycode r_key, d_key, f_key;
 
         const char format_string[] = 
             CONFIG_MUSIC_VOLUME "=%f\n"
             CONFIG_SOUND_VOLUME "=%f\n"
             CONFIG_RESET_KEY "=0x%xu\n"
-            CONFIG_DEBUG_KEY "=0x%xu";
+            CONFIG_DEBUG_KEY "=0x%xu\n"
+            CONFIG_FULLSCREEN_KEY "=0x%xu";
 
-        rc = SDL_sscanf(file, format_string, &m_vol, &s_vol, &r_key, &d_key);
+        rc = SDL_sscanf(file, format_string, &m_vol, &s_vol, &r_key, &d_key, &f_key);
 
         SDL_free(file);
 
-        if (rc != 4) { SDL_Log("Couldn't load config.ini"); }
+        if (rc != 5) { SDL_Log("Couldn't load config.ini"); }
         else {
             app.music_volume = m_vol;
             app.sound_volume = s_vol;
             app.reset_key = r_key;
             app.debug_key = d_key;
+            app.fullscreen_key = f_key;
         }
     }
 
@@ -779,6 +783,9 @@ SDL_AppResult sigmar_SDL_AppInit(void **appstate, int argc, char *argv[]) {
     SDL_SetWindowIcon(app.window, icon);
 
     SDL_SetRenderLogicalPresentation(app.renderer, 1280, 720, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    SDL_SetDefaultTextureScaleMode(app.renderer, SDL_SCALEMODE_PIXELART);
+
+    //SDL_SetWindowSize(app.window, 1024, 576);
 
     app.audio_spec = malloc(sizeof(SDL_AudioSpec));
 
@@ -908,6 +915,7 @@ SDL_AppResult sigmar_SDL_AppEvent(void *appstate, SDL_Event *event) {
         case SDL_EVENT_KEY_DOWN:
             if (event->key.key == app.reset_key) { sigmar_Reset(app.sigmar); }
             else if (event->key.key == app.debug_key) { app.debug_mode = !app.debug_mode; }
+            else if (event->key.key == app.fullscreen_key) { SDL_SetWindowFullscreen(app.window, !(SDL_GetWindowFlags(app.window) & SDL_WINDOW_FULLSCREEN)); }
 
             return SDL_APP_CONTINUE;
 
