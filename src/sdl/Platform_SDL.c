@@ -337,9 +337,9 @@ SigmarResultSDL sigmar_SetupBoard() {
     }
 
     // Reset button
-    app.buttons[next].bound.x = 16.0f;
+    app.buttons[next].bound.x = 24.0f;
     app.buttons[next].bound.y = app.render_height - ((app.hud_height / 2.0f) + (app.texture[TEXTURE_WINS]->h / 2.0f));
-    app.buttons[next].bound.w = 64.0f;
+    app.buttons[next].bound.w = 153.0f;
     app.buttons[next].bound.h = 64.0f;
     app.buttons[next].texture = TEXTURE_RESET;
     app.buttons[next].type = BUTTON_RESET;

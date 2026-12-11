@@ -780,7 +780,7 @@ void sigmar_OnBoardClear() {
 
     // Update wins
     gfx_SetColor(2);
-    gfx_FillRectangle(2, GFX_LCD_HEIGHT - 8, 7 * 3, 8);
+    gfx_FillRectangle(2, GFX_LCD_HEIGHT - 8, 7 * 4, 8);
     gfx_SetTextXY(2, GFX_LCD_HEIGHT - 8);
     gfx_PrintInt(app->wins, 3);
 }
